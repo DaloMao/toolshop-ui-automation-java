@@ -10,7 +10,7 @@
 | :--- | :--- |
 | **Priority** | High |
 | **Preconditions** | User account exists.<br>User is not logged in.<br>User is on `/#/auth/login`. |
-| **Test Data** | Email: `customer@practicesoftwaretesting.com`<br>Password: `welcome01` |
+| **Test Data** | Email: `customer2@practicesoftwaretesting.com`<br>Password: `welcome01` |
 | **Steps** | 1. Enter Email.<br>2. Enter Password.<br>3. Click Login. |
 | **Expected Result** | User is redirected to `/#/account`.<br>Heading My account is displayed.<br>User name appears in the navbar. |
 
@@ -20,7 +20,7 @@
 | :--- | :--- |
 | **Priority** | High |
 | **Preconditions** | User account exists.<br>User is not logged in.<br>User is on `/#/auth/login`. |
-| **Test Data** | Email: `customer@practicesoftwaretesting.com`<br>Password: `wrongPassword123` |
+| **Test Data** | Email: `customer2@practicesoftwaretesting.com`<br>Password: `wrongPassword123` |
 | **Steps** | 1. Enter Email.<br>2. Enter Password.<br>3. Click Login. |
 | **Expected Result** | User remains on `/#/auth/login`.<br>Error message `"Invalid email or password"` is displayed. |
 
