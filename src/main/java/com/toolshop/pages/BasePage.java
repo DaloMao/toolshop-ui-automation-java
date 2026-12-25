@@ -1,6 +1,7 @@
 package com.toolshop.pages;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -38,7 +39,11 @@ public abstract class BasePage {
     }
 
     protected boolean isVisible(By locator) {
-        return waitForVisible(locator).isDisplayed();
+        try {
+            return waitForVisible(locator).isDisplayed();
+        } catch (TimeoutException e) {
+            return false;
+        }
     }
 
     protected void waitForUrlContains(String urlPart) {
