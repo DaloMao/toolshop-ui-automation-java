@@ -48,3 +48,36 @@
 | **Severity** | Minor |
 | **Priority** | Low |
 | **Status** | Open |
+
+## Catalog
+
+### BUG-04: Missing "There are no products found." message when search returns no results
+
+| Field | Details |
+| :--- | :--- |
+| **Environment** | Windows 11 (10.0, amd64), Google Chrome 159.0.8154.113, Java 21.0.12.1, Selenium 4.54.0, JUnit 6.1.3 |
+| **Related Test Case** | TC-CAT-02 |
+| **Preconditions** | User is on `/#/`.<br>Product catalog is loaded. |
+| **Steps to Reproduce** | 1. Enter `NonExistentTool12345` into the Search field.<br>2. Click Search. |
+| **Expected Result** | No product cards are displayed, and empty state message `"There are no products found."` (`[data-test='no-results']`) is displayed. |
+| **Actual Result** | No product cards are displayed, but `[data-test='no-results']` with `"There are no products found."` is not rendered (only `"0 products found for 'NonExistentTool12345'"` is shown). |
+| **Attachments** | `org.openqa.selenium.TimeoutException: Expected condition failed: waiting for visibility of element found by By.cssSelector: [data-test='no-results'], NoSuchElementException` (`CatalogTest.shouldShowEmptyStateWhenProductNotFound:48`) |
+| **Severity** | Minor |
+| **Priority** | Low |
+| **Status** | Open |
+
+### BUG-05: Price sorting options are inverted in the catalog Sort dropdown
+
+| Field | Details |
+| :--- | :--- |
+| **Environment** | Windows 11 (10.0, amd64), Google Chrome 159.0.8154.113, Java 21.0.12.1, Selenium 4.54.0, JUnit 6.1.3 |
+| **Related Test Case** | TC-CAT-03, TC-CAT-04 |
+| **Preconditions** | User is on `/#/`.<br>Product catalog is loaded. |
+| **Steps to Reproduce** | 1. Select `Price (Low - High)` from the Sort dropdown and observe product prices.<br>2. Select `Price (High - Low)` from the Sort dropdown and observe product prices. |
+| **Expected Result** | `Price (Low - High)` orders products by price ascending; `Price (High - Low)` orders products by price descending. |
+| **Actual Result** | `Price (Low - High)` orders products descending (`[125.23, 119.24, ..., 46.5]`); `Price (High - Low)` orders products ascending (`[4.92, 9.17, ..., 13.96]`). |
+| **Attachments** | `org.opentest4j.AssertionFailedError: Prices are not sorted ascending: [125.23, 119.24, 100.79, 80.19, 73.59, 66.54, 58.48, 48.41, 46.5]` (`CatalogTest.shouldSortProductsByPriceLowToHigh:59`)<br>`org.opentest4j.AssertionFailedError: Prices are not sorted descending: [4.92, 9.17, 11.14, 11.48, 12.01, 12.18, 12.58, 13.41, 13.96]` (`CatalogTest.shouldSortProductsByPriceHighToLow:74`) |
+| **Severity** | Major |
+| **Priority** | Medium |
+| **Status** | Open |
+
