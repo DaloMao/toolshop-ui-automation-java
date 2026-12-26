@@ -125,3 +125,56 @@
 | **Test Data** | N/A |
 | **Steps** | 1. Note the title and price of the first product card.<br>2. Click the first product card. |
 | **Expected Result** | User is redirected to `/#/product/{id}`.<br>Displayed product title and price match the values from the catalog card. |
+
+## Suite 3: Shopping Cart
+
+### TC-CART-01: Add a product to the shopping cart
+
+| Field | Details |
+| :--- | :--- |
+| **Priority** | High |
+| **Preconditions** | User is on `/#/product/1`.<br>Product is in stock.<br>Shopping cart is empty. |
+| **Test Data** | Quantity: `1` |
+| **Steps** | 1. Click Add to cart. |
+| **Expected Result** | Confirmation message `"Product added to shopping cart."` is displayed.<br>Cart icon badge in the navbar displays `1`. |
+
+### TC-CART-02: Add multiple units of a product to the shopping cart
+
+| Field | Details |
+| :--- | :--- |
+| **Priority** | High |
+| **Preconditions** | User is on `/#/product/1`.<br>Product is in stock.<br>Shopping cart is empty. |
+| **Test Data** | Quantity: `3` |
+| **Steps** | 1. Set quantity to `3`.<br>2. Click Add to cart.<br>3. Click the Cart icon in the navbar. |
+| **Expected Result** | User is redirected to `/#/checkout`.<br>Product is listed with quantity `3`.<br>Line total and cart total equal `unit price * 3`. |
+
+### TC-CART-03: Update product quantity in the shopping cart
+
+| Field | Details |
+| :--- | :--- |
+| **Priority** | High |
+| **Preconditions** | One unit of product is in the shopping cart.<br>User is on `/#/checkout`. |
+| **Test Data** | New quantity: `2` |
+| **Steps** | 1. Change product quantity to `2`.<br>2. Press Enter to apply the change. |
+| **Expected Result** | Product quantity updates to `2`.<br>Line total and cart total recalculate to `unit price * 2`. |
+
+### TC-CART-04: Remove a product from the shopping cart
+
+| Field | Details |
+| :--- | :--- |
+| **Priority** | High |
+| **Preconditions** | One product is in the shopping cart.<br>User is on `/#/checkout`. |
+| **Test Data** | N/A |
+| **Steps** | 1. Click the Remove button next to the product. |
+| **Expected Result** | Product is removed from the cart.<br>Cart is empty and cart icon badge is no longer displayed. |
+
+### TC-CART-05: Add to cart is disabled for an out-of-stock product
+
+| Field | Details |
+| :--- | :--- |
+| **Priority** | Medium |
+| **Preconditions** | User is on the product details page of an out-of-stock product. |
+| **Test Data** | N/A |
+| **Steps** | 1. Check the Add to cart button state. |
+| **Expected Result** | `"Out of stock"` label is displayed.<br>Add to cart button is disabled. |
+
