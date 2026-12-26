@@ -81,3 +81,51 @@
 | **Priority** | Medium |
 | **Status** | Open |
 
+## Shopping Cart
+
+### BUG-06: Error toast "Oeps, something went wrong." is displayed when adding a product to the cart
+
+| Field | Details |
+| :--- | :--- |
+| **Environment** | Windows 11 (10.0, amd64), Google Chrome 159.0.8154.113, Java 21.0.12.1, Selenium 4.54.0, JUnit 6.1.3 |
+| **Related Test Case** | TC-CART-01 |
+| **Preconditions** | User is on `/#/product/1`.<br>Product is in stock.<br>Shopping cart is empty. |
+| **Steps to Reproduce** | 1. Click Add to cart. |
+| **Expected Result** | Success toast `"Product added to shopping cart."` is displayed, and the cart badge updates to `1`. |
+| **Actual Result** | Cart badge updates to `1`, but a red error toast `"Oeps, something went wrong."` is displayed instead of a confirmation message. |
+| **Attachments** | `org.opentest4j.AssertionFailedError: Expected :Product added to shopping cart. / Actual :Oeps, something went wrong.` (`CartTest.shouldAddProductToCart:24`) |
+| **Severity** | Minor |
+| **Priority** | Medium |
+| **Status** | Open |
+
+### BUG-07: Line total displays "$00.00" instead of calculated item subtotal in the shopping cart
+
+| Field | Details |
+| :--- | :--- |
+| **Environment** | Windows 11 (10.0, amd64), Google Chrome 159.0.8154.113, Java 21.0.12.1, Selenium 4.54.0, JUnit 6.1.3 |
+| **Related Test Case** | TC-CART-02, TC-CART-03 |
+| **Preconditions** | User is on `/#/product/1` (unit price `$14.15`).<br>Shopping cart is empty. |
+| **Steps to Reproduce** | 1. Set quantity to `3` and click Add to cart.<br>2. Open `/#/checkout` and check the line total.<br>3. Change product quantity to `2` and press Enter. |
+| **Expected Result** | Line total displays `$42.45` for quantity `3` and recalculates to `$28.30` for quantity `2` (matching cart total). |
+| **Actual Result** | Cart total calculates correctly (`$42.45` and `$28.30`), but line total (`[data-test='line-price']`) remains `$00.00` in both cases. |
+| **Attachments** | `org.opentest4j.AssertionFailedError: Expected :42.45 / Actual :0.0` (`CartTest.shouldAddMultipleUnitsToCart:41`)<br>`org.opentest4j.AssertionFailedError: Expected :28.3 / Actual :0.0` (`CartTest.shouldUpdateProductQuantityInCart:57`) |
+| **Severity** | Major |
+| **Priority** | High |
+| **Status** | Open |
+
+### BUG-08: Remove button does not delete a product from the shopping cart
+
+| Field | Details |
+| :--- | :--- |
+| **Environment** | Windows 11 (10.0, amd64), Google Chrome 159.0.8154.113, Java 21.0.12.1, Selenium 4.54.0, JUnit 6.1.3 |
+| **Related Test Case** | TC-CART-04 |
+| **Preconditions** | One product is in the shopping cart.<br>User is on `/#/checkout`. |
+| **Steps to Reproduce** | 1. Click the Remove button (`a.btn.btn-danger`) next to the product. |
+| **Expected Result** | Product is removed from the cart, and the cart icon badge is no longer displayed. |
+| **Actual Result** | Clicking the Remove button has no effect; the product row and cart badge remain unchanged. |
+| **Attachments** | `org.opentest4j.AssertionFailedError: Expected :0 / Actual :1` (`CartTest.shouldRemoveProductFromCart:69`) |
+| **Severity** | Major |
+| **Priority** | High |
+| **Status** | Open |
+
+
