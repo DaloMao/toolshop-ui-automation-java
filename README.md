@@ -52,6 +52,8 @@ toolshop-ui-automation-java/
 | Suite 3: Shopping Cart | 5 | 1 | 4 | BUG-06, BUG-07, BUG-08 |
 | **Total** | **17** | **7** | **10** | **8 Open Defects** |
 
+> All 10 test failures correspond to verified application defects on the `with-bugs` environment (0 flaky failures).
+
 ## Key Practices Applied
 
 - **Page Object Model (POM):** Page locators and UI interactions live in `src/main/java/com/toolshop/pages`; test assertions live exclusively in `src/test/java/com/toolshop`.
