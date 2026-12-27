@@ -9,6 +9,8 @@ import com.toolshop.pages.ProductPage;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import java.math.BigDecimal;
+
 class CartTest extends BaseTest {
     private static final int IN_STOCK_PRODUCT_ID = 1;
     private static final int OUT_OF_STOCK_PRODUCT_ID = 4;
@@ -28,33 +30,33 @@ class CartTest extends BaseTest {
     @Test
     void shouldAddMultipleUnitsToCart() {
         ProductPage productPage = new ProductPage(driver).open(IN_STOCK_PRODUCT_ID);
-        double unitPrice = productPage.getPrice();
+        BigDecimal unitPrice = productPage.getPrice();
 
         productPage.setQuantity(3);
         productPage.addToCart();
         CartPage cartPage = productPage.openCart();
 
-        double expectedTotal = Math.round(unitPrice * 3 * 100.0) / 100.0;
+        BigDecimal expectedTotal = unitPrice.multiply(BigDecimal.valueOf(3));
         assertEquals(CartPage.URL, cartPage.getCurrentUrl());
         assertEquals(3, cartPage.getQuantity());
-        assertEquals(expectedTotal, cartPage.getCartTotal(), 0.01);
-        assertEquals(expectedTotal, cartPage.getLinePrice(), 0.01);
+        assertEquals(expectedTotal, cartPage.getCartTotal());
+        assertEquals(expectedTotal, cartPage.getLinePrice());
     }
 
     @DisplayName("TC-CART-03: Update product quantity in the shopping cart")
     @Test
     void shouldUpdateProductQuantityInCart() {
         ProductPage productPage = new ProductPage(driver).open(IN_STOCK_PRODUCT_ID);
-        double unitPrice = productPage.getPrice();
+        BigDecimal unitPrice = productPage.getPrice();
         productPage.addToCart();
 
         CartPage cartPage = productPage.openCart();
         cartPage.updateQuantity(2);
 
-        double expectedTotal = Math.round(unitPrice * 2 * 100.0) / 100.0;
+        BigDecimal expectedTotal = unitPrice.multiply(BigDecimal.valueOf(2));
         assertEquals(2, cartPage.getQuantity());
-        assertEquals(expectedTotal, cartPage.getCartTotal(), 0.01);
-        assertEquals(expectedTotal, cartPage.getLinePrice(), 0.01);
+        assertEquals(expectedTotal, cartPage.getCartTotal());
+        assertEquals(expectedTotal, cartPage.getLinePrice());
     }
 
     @DisplayName("TC-CART-04: Remove a product from the shopping cart")

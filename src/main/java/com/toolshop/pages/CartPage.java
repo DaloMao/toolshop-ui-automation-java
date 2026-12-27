@@ -5,6 +5,8 @@ import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 
+import java.math.BigDecimal;
+
 public class CartPage extends BasePage {
     public static final String URL = BASE_URL + "/#/checkout";
 
@@ -39,11 +41,11 @@ public class CartPage extends BasePage {
         wait.until(ExpectedConditions.textToBe(CART_QUANTITY_BADGE, String.valueOf(newQuantity)));
     }
 
-    public double getLinePrice() {
+    public BigDecimal getLinePrice() {
         return parsePrice(getText(LINE_PRICE));
     }
 
-    public double getCartTotal() {
+    public BigDecimal getCartTotal() {
         return parsePrice(getText(CART_TOTAL));
     }
 
@@ -57,9 +59,5 @@ public class CartPage extends BasePage {
 
     public boolean isCartBadgeVisible() {
         return isVisible(CART_QUANTITY_BADGE);
-    }
-
-    private double parsePrice(String rawPrice) {
-        return Double.parseDouble(rawPrice.replace("$", "").trim());
     }
 }

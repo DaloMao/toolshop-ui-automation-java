@@ -10,6 +10,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 class CatalogTest extends BaseTest {
@@ -52,12 +53,12 @@ class CatalogTest extends BaseTest {
     @Test
     void shouldSortProductsByPriceLowToHigh() {
         homePage.sortBy("Price (Low - High)");
-        List<Double> prices = homePage.getProductPrices();
+        List<BigDecimal> prices = homePage.getProductPrices();
 
         assertTrue(prices.size() > 1, "Expected multiple products to verify sorting");
         for (int i = 0; i < prices.size() - 1; i++) {
             assertTrue(
-                    prices.get(i) <= prices.get(i + 1),
+                    prices.get(i).compareTo(prices.get(i + 1)) <= 0,
                     "Prices are not sorted ascending: " + prices
             );
         }
@@ -67,12 +68,12 @@ class CatalogTest extends BaseTest {
     @Test
     void shouldSortProductsByPriceHighToLow() {
         homePage.sortBy("Price (High - Low)");
-        List<Double> prices = homePage.getProductPrices();
+        List<BigDecimal> prices = homePage.getProductPrices();
 
         assertTrue(prices.size() > 1, "Expected multiple products to verify sorting");
         for (int i = 0; i < prices.size() - 1; i++) {
             assertTrue(
-                    prices.get(i) >= prices.get(i + 1),
+                    prices.get(i).compareTo(prices.get(i + 1)) >= 0,
                     "Prices are not sorted descending: " + prices
             );
         }
@@ -96,7 +97,7 @@ class CatalogTest extends BaseTest {
     @Test
     void shouldOpenProductDetailsWithMatchingNameAndPrice() {
         String expectedName = homePage.getFirstProductName();
-        double expectedPrice = homePage.getFirstProductPrice();
+        BigDecimal expectedPrice = homePage.getFirstProductPrice();
 
         ProductPage productPage = homePage.openFirstProduct();
 

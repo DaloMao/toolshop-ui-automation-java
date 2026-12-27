@@ -5,6 +5,7 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.Select;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -59,12 +60,11 @@ public class HomePage extends BasePage {
         return names;
     }
 
-    public List<Double> getProductPrices() {
+    public List<BigDecimal> getProductPrices() {
         List<WebElement> elements = waitForAllVisible(PRODUCT_PRICES);
-        List<Double> prices = new ArrayList<>();
+        List<BigDecimal> prices = new ArrayList<>();
         for (WebElement element : elements) {
-            String rawPrice = element.getText().replace("$", "").trim();
-            prices.add(Double.parseDouble(rawPrice));
+            prices.add(parsePrice(element.getText()));
         }
         return prices;
     }
@@ -81,7 +81,7 @@ public class HomePage extends BasePage {
         return getProductNames().get(0);
     }
 
-    public double getFirstProductPrice() {
+    public BigDecimal getFirstProductPrice() {
         return getProductPrices().get(0);
     }
 

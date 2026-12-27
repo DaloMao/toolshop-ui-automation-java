@@ -7,6 +7,8 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.Duration;
 import java.util.List;
 
@@ -45,6 +47,11 @@ public abstract class BasePage {
 
     protected String getText(By locator) {
         return waitForVisible(locator).getText().trim();
+    }
+
+    protected BigDecimal parsePrice(String rawPrice) {
+        return new BigDecimal(rawPrice.replace("$", "").trim())
+                .setScale(2, RoundingMode.HALF_UP);
     }
 
     protected boolean isVisible(By locator) {

@@ -3,6 +3,8 @@ package com.toolshop.pages;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
+import java.math.BigDecimal;
+
 public class ProductPage extends BasePage {
     private static final By PRODUCT_NAME = By.cssSelector("[data-test='product-name']");
     private static final By PRODUCT_PRICE = By.cssSelector("[data-test='unit-price']");
@@ -33,8 +35,8 @@ public class ProductPage extends BasePage {
         return getText(PRODUCT_NAME);
     }
 
-    public double getPrice() {
-        return Double.parseDouble(getText(PRODUCT_PRICE));
+    public BigDecimal getPrice() {
+        return parsePrice(getText(PRODUCT_PRICE));
     }
 
     public String getCategory() {
